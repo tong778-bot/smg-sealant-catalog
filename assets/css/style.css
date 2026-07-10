@@ -1,0 +1,187 @@
+/* ===================================================================
+   SMG DOWSIL Sealant Catalog — Design Tokens
+   Concept: "Field manual meets spec sheet." Every product page reads
+   like an engineering datasheet, not a sales flyer. The signature
+   device is the Compatibility Strip — a row of filled/unfilled blocks
+   that make trade-offs visually unavoidable instead of buried in text.
+   =================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap');
+
+:root{
+  --ink:        #14212B;   /* near-black graphite-navy, primary text */
+  --ink-soft:   #4A5A63;   /* secondary text */
+  --paper:      #F5F7F6;   /* base background, cool off-white */
+  --paper-raised:#FFFFFF;  /* card surfaces */
+  --line:       #D8DEDD;   /* hairline dividers */
+  --teal:       #0E6E8C;   /* primary accent — glass/sky reflection */
+  --teal-dim:   #E4EEF1;   /* teal tint for backgrounds */
+  --amber:      #B8511A;   /* "do not use" / limitation accent */
+  --amber-dim:  #FBEBE2;
+  --sage:       #3F7D5C;   /* "use when" / allowed accent */
+  --sage-dim:   #E7F0EA;
+  --mono:       'IBM Plex Mono', ui-monospace, monospace;
+  --sans:       'IBM Plex Sans Thai', 'IBM Plex Sans', -apple-system, sans-serif;
+  --radius:     3px;
+  --max:        920px;
+}
+
+*{ box-sizing:border-box; }
+html{ scroll-behavior:smooth; }
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:var(--sans);
+  font-size:16px;
+  line-height:1.65;
+  -webkit-font-smoothing:antialiased;
+}
+img{ max-width:100%; display:block; }
+a{ color:var(--teal); }
+
+.wrap{ max-width:var(--max); margin:0 auto; padding:0 24px; }
+
+/* ---------- Top bar ---------- */
+.topbar{
+  border-bottom:1px solid var(--line);
+  background:var(--paper-raised);
+  position:sticky; top:0; z-index:20;
+}
+.topbar .wrap{ display:flex; align-items:center; justify-content:space-between; height:64px; }
+.brand{ display:flex; align-items:center; gap:10px; font-weight:700; text-decoration:none; color:var(--ink); letter-spacing:.01em; }
+.brand-mark{
+  width:28px; height:28px; border-radius:2px;
+  background:linear-gradient(135deg, var(--teal) 0%, var(--ink) 100%);
+  display:inline-block;
+}
+.brand small{ display:block; font-weight:400; font-size:11px; color:var(--ink-soft); font-family:var(--mono); }
+.topnav{ display:flex; gap:22px; font-size:14px; }
+.topnav a{ color:var(--ink-soft); text-decoration:none; font-weight:500; }
+.topnav a:hover{ color:var(--teal); }
+
+/* ---------- Hero / header block ---------- */
+.hero{
+  border-bottom:1px solid var(--line);
+  padding:56px 0 40px;
+}
+.eyebrow{
+  font-family:var(--mono); font-size:12.5px; color:var(--teal);
+  letter-spacing:.06em; text-transform:uppercase;
+  display:flex; align-items:center; gap:10px; margin-bottom:14px;
+}
+.eyebrow .partno{
+  border:1px solid var(--teal); color:var(--teal);
+  padding:2px 8px; border-radius:2px; font-size:11.5px;
+}
+h1.product-name{
+  font-size:clamp(30px, 4.4vw, 46px);
+  line-height:1.1; margin:0 0 10px; font-weight:700; letter-spacing:-.01em;
+}
+.product-sub{ font-size:18px; color:var(--ink-soft); max-width:640px; margin:0 0 22px; }
+.hero-tags{ display:flex; flex-wrap:wrap; gap:8px; }
+.tag{
+  font-family:var(--mono); font-size:12px; background:var(--teal-dim); color:var(--teal);
+  padding:5px 10px; border-radius:2px; border:1px solid rgba(14,110,140,.18);
+}
+
+/* ---------- Section scaffolding ---------- */
+section.block{ padding:44px 0; border-bottom:1px solid var(--line); }
+section.block:last-of-type{ border-bottom:none; }
+h2.block-title{
+  font-size:13px; text-transform:uppercase; letter-spacing:.08em;
+  color:var(--ink-soft); font-family:var(--mono); margin:0 0 22px;
+  display:flex; align-items:center; gap:12px;
+}
+h2.block-title::after{ content:""; flex:1; height:1px; background:var(--line); }
+
+/* ---------- Key facts spec table (monospace, datasheet feel) ---------- */
+.spec-table{ width:100%; border-collapse:collapse; font-family:var(--mono); font-size:14px; }
+.spec-table th, .spec-table td{ text-align:left; padding:11px 14px; border-bottom:1px solid var(--line); }
+.spec-table th{ color:var(--ink-soft); font-weight:500; width:44%; }
+.spec-table td{ font-weight:600; }
+.spec-table tr:last-child th, .spec-table tr:last-child td{ border-bottom:none; }
+
+/* ---------- Compatibility strip (signature element) ---------- */
+.compat{ display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+@media(max-width:640px){ .compat{ grid-template-columns:1fr; } }
+.compat-col{ border-radius:var(--radius); overflow:hidden; border:1px solid var(--line); }
+.compat-col h3{
+  margin:0; padding:12px 16px; font-size:14px; font-weight:700;
+  display:flex; align-items:center; gap:8px;
+}
+.compat-col.go h3{ background:var(--sage-dim); color:var(--sage); }
+.compat-col.no h3{ background:var(--amber-dim); color:var(--amber); }
+.compat-col ul{ list-style:none; margin:0; padding:0; }
+.compat-col li{
+  padding:12px 16px; border-top:1px solid var(--line);
+  font-size:14.5px; display:flex; gap:10px; align-items:flex-start;
+}
+.compat-col li .mark{ font-family:var(--mono); font-weight:700; flex-shrink:0; }
+.compat-col.go li .mark{ color:var(--sage); }
+.compat-col.no li .mark{ color:var(--amber); }
+
+/* ---------- Mistake cards ---------- */
+.mistakes{ display:grid; gap:14px; }
+.mistake{
+  background:var(--paper-raised); border:1px solid var(--line); border-left:3px solid var(--amber);
+  border-radius:var(--radius); padding:16px 18px;
+}
+.mistake .m-title{ font-weight:700; margin-bottom:4px; }
+.mistake .m-body{ color:var(--ink-soft); font-size:14.5px; }
+
+/* ---------- Comparison table across the 4 products ---------- */
+.cmp-table{ width:100%; border-collapse:collapse; font-size:13.5px; }
+.cmp-table th, .cmp-table td{ padding:10px 12px; border-bottom:1px solid var(--line); text-align:left; }
+.cmp-table thead th{
+  font-family:var(--mono); font-size:11.5px; text-transform:uppercase; letter-spacing:.04em;
+  color:var(--ink-soft); border-bottom:1px solid var(--ink);
+}
+.cmp-table tbody th{ font-weight:600; white-space:nowrap; }
+.cmp-table td.current{ background:var(--teal-dim); font-weight:600; }
+.cmp-table .yes{ color:var(--sage); font-weight:700; }
+.cmp-table .no{ color:var(--amber); font-weight:700; }
+.table-scroll{ overflow-x:auto; }
+
+/* ---------- FAQ ---------- */
+.faq-item{ border-bottom:1px solid var(--line); padding:18px 0; }
+.faq-item:last-child{ border-bottom:none; }
+.faq-q{ font-weight:700; margin:0 0 8px; font-size:16px; }
+.faq-a{ color:var(--ink-soft); margin:0; font-size:15px; }
+
+/* ---------- Downloads ---------- */
+.dl-row{ display:flex; flex-wrap:wrap; gap:12px; }
+.dl-btn{
+  display:inline-flex; align-items:center; gap:10px;
+  background:var(--ink); color:#fff; text-decoration:none;
+  padding:13px 18px; border-radius:var(--radius); font-weight:600; font-size:14.5px;
+}
+.dl-btn:hover{ background:var(--teal); }
+.dl-btn.secondary{ background:var(--paper-raised); color:var(--ink); border:1px solid var(--line); }
+.dl-btn.secondary:hover{ border-color:var(--teal); color:var(--teal); }
+.dl-btn .ext{ font-family:var(--mono); font-size:11px; opacity:.7; }
+
+/* ---------- Notice / VOC status ---------- */
+.notice{
+  border:1px dashed var(--line); border-radius:var(--radius);
+  padding:14px 16px; font-size:14px; color:var(--ink-soft); background:var(--paper-raised);
+}
+.notice.ok{ border-color:var(--sage); background:var(--sage-dim); color:#2c5c43; }
+.notice.pending{ border-color:var(--amber); background:var(--amber-dim); color:var(--amber); }
+
+/* ---------- Footer ---------- */
+footer{ padding:40px 0 60px; }
+.foot-legal{ font-size:12px; color:var(--ink-soft); line-height:1.8; }
+
+/* ---------- Index page product grid ---------- */
+.grid{ display:grid; grid-template-columns:repeat(2,1fr); gap:18px; }
+@media(max-width:680px){ .grid{ grid-template-columns:1fr; } }
+.pcard{
+  background:var(--paper-raised); border:1px solid var(--line); border-radius:var(--radius);
+  padding:24px; text-decoration:none; color:var(--ink); display:block;
+  transition:border-color .15s;
+}
+.pcard:hover{ border-color:var(--teal); }
+.pcard .pc-eyebrow{ font-family:var(--mono); font-size:11.5px; color:var(--teal); letter-spacing:.05em; margin-bottom:8px; }
+.pcard h3{ margin:0 0 8px; font-size:20px; }
+.pcard p{ margin:0; color:var(--ink-soft); font-size:14px; }
